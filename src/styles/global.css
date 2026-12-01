@@ -1,0 +1,548 @@
+/* ===== Reset & base ===== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+/* The app's own palette (ReactNative/src/theme.ts). The app is dark only, so the site is too. */
+:root {
+  --color-bg: #0B1622;
+  --color-bg-alt: #0F1D2E;
+  --color-surface: #132338;
+  --color-surface-raised: #1A2F4A;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text: #F3F6FA;
+  --color-text-secondary: #AFBDD0;
+  --color-text-muted: #8394AB;
+  --color-accent: #F5A623;
+  --color-accent-soft: rgba(245, 166, 35, 0.12);
+  --color-warning: #F76B15;
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --max-width: 1100px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --section-padding: clamp(3rem, 8vw, 6rem) 0;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 5vw, 2rem);
+}
+
+/* ===== Header ===== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 22, 34, 0.85);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nav-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.75rem clamp(1rem, 5vw, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.nav-logo:hover {
+  text-decoration: none;
+}
+
+.nav-icon {
+  border-radius: 22%;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  white-space: nowrap;
+}
+
+.nav-links a {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+.nav-links a:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+@media (max-width: 420px) {
+  .nav-logo span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+}
+
+/* ===== Hero ===== */
+
+.hero {
+  position: relative;
+  padding: var(--section-padding);
+  background:
+    linear-gradient(90deg, rgba(11, 22, 34, 0.97) 0%, rgba(11, 22, 34, 0.88) 45%, rgba(11, 22, 34, 0.55) 100%),
+    linear-gradient(0deg, var(--color-bg) 0%, rgba(11, 22, 34, 0) 30%),
+    var(--hero-image) center 35% / cover no-repeat,
+    var(--color-bg);
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-icon {
+  border-radius: 22%;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+  max-width: 18ch;
+}
+
+.hero-sub {
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+  color: var(--color-text-secondary);
+  margin-bottom: 2rem;
+  max-width: 34rem;
+}
+
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.app-store-link,
+.google-play-link {
+  display: inline-block;
+  line-height: 0;
+}
+
+.app-store-badge {
+  height: 48px;
+  width: auto;
+}
+
+/* Google's badge image has 41px of clear space around a 168px-tall badge
+   (out of 250px). Scale it so the visible badge is 48px tall like Apple's,
+   and pull the clear space in with negative margins so the two line up. */
+.google-play-badge {
+  height: calc(48px * 250 / 168);
+  width: auto;
+  margin: calc(-48px * 41 / 168);
+}
+
+.hero-screenshot {
+  flex: 0 0 280px;
+}
+
+.screenshot {
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  background: var(--color-surface);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    background:
+      linear-gradient(0deg, var(--color-bg) 0%, rgba(11, 22, 34, 0.82) 40%, rgba(11, 22, 34, 0.7) 100%),
+      var(--hero-image) center top / cover no-repeat,
+      var(--color-bg);
+  }
+
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero h1,
+  .hero-sub {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero .store-badges {
+    justify-content: center;
+  }
+
+  .hero-icon {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-screenshot {
+    flex: none;
+    width: 100%;
+    max-width: 260px;
+  }
+}
+
+/* ===== Features ===== */
+
+.features {
+  padding: var(--section-padding);
+  background: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.features h2,
+.why h2 {
+  text-align: center;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 2.5rem;
+}
+
+/* Nine cards: one column on phones, two on tablets (the odd last card spans both), three on desktop. */
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feature-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 960px) {
+  .feature-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .feature-card:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+.feature-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.feature-card:hover {
+  border-color: rgba(245, 166, 35, 0.35);
+  transform: translateY(-2px);
+}
+
+.feature-icon {
+  font-size: 1.75rem;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--color-accent-soft);
+  margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.feature-card p {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.screenshot-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .screenshot-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1rem;
+    margin: 0 calc(-1 * clamp(1rem, 5vw, 2rem));
+    padding-left: clamp(1rem, 5vw, 2rem);
+    padding-right: clamp(1rem, 5vw, 2rem);
+    scroll-padding: 0 clamp(1rem, 5vw, 2rem);
+  }
+
+  .screenshot-row .screenshot {
+    flex: 0 0 200px;
+    scroll-snap-align: start;
+  }
+}
+
+/* ===== Why ===== */
+
+.why {
+  padding: var(--section-padding);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 2rem;
+}
+
+.why-block {
+  text-align: center;
+  padding: 1rem;
+}
+
+.why-block h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-accent);
+}
+
+.why-block p {
+  color: var(--color-text-secondary);
+}
+
+/* ===== Safety note ===== */
+
+.safety {
+  padding: 0 0 clamp(3rem, 8vw, 5rem);
+}
+
+.safety-card {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radius);
+  background: rgba(247, 107, 21, 0.08);
+  border: 1px solid rgba(247, 107, 21, 0.35);
+  border-left: 4px solid var(--color-warning);
+}
+
+.safety-card h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.safety-card p {
+  color: var(--color-text-secondary);
+}
+
+/* ===== Text pages (privacy, support) ===== */
+
+.page {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.page-header {
+  max-width: 720px;
+  margin-bottom: 2.5rem;
+}
+
+.page-header h1 {
+  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.page-meta {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.prose {
+  max-width: 720px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.prose h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+  margin: 2.5rem 0 0.75rem;
+}
+
+.prose h3 {
+  font-size: 1.15rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.prose p,
+.prose ul {
+  margin-bottom: 1.1rem;
+  color: var(--color-text-secondary);
+}
+
+.prose strong {
+  color: var(--color-text);
+}
+
+.prose ul {
+  padding-left: 1.4rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.contact-card {
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.contact-card h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.contact-card p {
+  margin-bottom: 0;
+}
+
+/* ===== Footer ===== */
+
+.site-footer {
+  padding: 2.5rem 0;
+  background: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-content {
+  text-align: center;
+}
+
+.footer-content .store-badges {
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.footer-copy {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.footer-legal {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  max-width: 640px;
+  margin: 0 auto 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .feature-card {
+    transition: none;
+  }
+
+  .feature-card:hover {
+    transform: none;
+  }
+}

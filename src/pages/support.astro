@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { SUPPORT_EMAIL } from '../site';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base
+  title="Support: Storm Chasers"
+  description="Help with the Storm Chasers app: warning notifications, location, live data coverage and your data."
+>
+  <article class="page">
+    <div class="container">
+      <header class="page-header">
+        <h1>Support</h1>
+        <p class="page-meta">Questions, bug reports and feature ideas are all welcome.</p>
+      </header>
+      <div class="prose">
+        <div class="contact-card">
+          <h2>Contact</h2>
+          <p>
+            Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. For a problem, please
+            include your phone model and what you were doing when it happened.
+          </p>
+        </div>
+
+        <h2>Common questions</h2>
+
+        <h3>Why did a warning notification arrive late, or not at all?</h3>
+        <p>
+          iOS and Android decide when apps can run in the background. Storm Chasers asks to check
+          about every 15 minutes, but your phone can wait longer, especially in Low Power Mode or
+          battery saver. Open Warning Notifications and tap Check Now to check right away. Storm
+          Chasers is not an official warning service, so keep your phone's Emergency Alerts turned
+          on as well.
+        </p>
+
+        <h3>Which places does it check?</h3>
+        <p>
+          With My location turned on, it checks the last place the app saw you while it was open,
+          plus up to five places you save by name. Open the app now and then so your location stays
+          current.
+        </p>
+
+        <h3>Does it work outside the United States?</h3>
+        <p>
+          Live alerts, outlooks and radar come from US services, so they cover the United States
+          and its territories. The field guide, quiz, spotter log and lightning timer work anywhere,
+          and Live Storm Warnings links to the UK, Canadian and Japanese weather services.
+        </p>
+
+        <h3>My Area says location is off. How do I turn it on?</h3>
+        <p>
+          Allow location for Storm Chasers in your phone's Settings app, under Privacy &amp;
+          Security, Location Services on iPhone, or Apps, Storm Chasers, Permissions on Android.
+          Choose "While Using the App".
+        </p>
+
+        <h3>How do I delete my data?</h3>
+        <p>
+          Everything stays on your phone. Delete a sighting from its page in the spotter log, or
+          uninstall the app to remove everything. See the <a href={`${base}privacy/`}>privacy policy</a>
+          for details.
+        </p>
+      </div>
+    </div>
+  </article>
+</Base>

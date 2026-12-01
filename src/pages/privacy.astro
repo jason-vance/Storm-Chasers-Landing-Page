@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import { DEVELOPER, SUPPORT_EMAIL } from '../site';
+
+// Keep in step with the app: ReactNative/src/api, src/features and the README's
+// "Permissions and privacy" section. Update the date when anything here changes.
+const updated = 'December 1, 2026';
+---
+
+<Base
+  title="Privacy Policy: Storm Chasers"
+  description="What the Storm Chasers app keeps on your phone, what it sends to weather and map services, and why. No account, no ads, no analytics."
+>
+  <article class="page">
+    <div class="container">
+      <header class="page-header">
+        <h1>Privacy Policy</h1>
+        <p class="page-meta">Storm Chasers for iPhone and Android · Last updated {updated}</p>
+      </header>
+      <div class="prose">
+        <p>
+          This policy covers the Storm Chasers app for iPhone and Android, published by {DEVELOPER}
+          ("we"). Storm Chasers has no accounts, no ads, no analytics and no tracking, and we don't
+          run a server for it. We never receive your location, your photos or anything else you put
+          in the app.
+        </p>
+        <p>
+          To show live weather, the app does ask other services for data. This page lists each one
+          and what it receives.
+        </p>
+
+        <h2>What stays on your phone</h2>
+        <p>The app stores these on your phone only:</p>
+        <ul>
+          <li>Your spotter log: each sighting's photo, cloud type, notes, place and time. Photos you add are copied into the app's own storage.</li>
+          <li>Your warning notification settings: whether they're on, whether to check your location, and your saved places (the name you typed and its coordinates).</li>
+          <li>The warnings you've already been notified about, so you don't get the same one twice. These are forgotten after three days.</li>
+          <li>Your last known location and its place name, so My Area and background warning checks can use it.</li>
+          <li>Your best quiz score and the country you chose for Live Storm Warnings.</li>
+        </ul>
+        <p>
+          You can delete a sighting from the spotter log at any time. Uninstalling the app deletes
+          everything above. If your phone backs up apps (iCloud Backup or Google backup), the backup
+          can include this data; it's kept by Apple or Google under your account, not by us.
+        </p>
+
+        <h2>Permissions</h2>
+        <p>Every permission is optional, and the app only asks when you use a feature that needs it.</p>
+        <ul>
+          <li><strong>Location, while you use the app.</strong> Used for My Area, your position on the Storm Map, tagging spotter log entries, and warning checks for your location. The app never asks for background location; background checks use the last location saved while you had the app open.</li>
+          <li><strong>Notifications.</strong> Only asked for when you turn on Warning Notifications. Notifications are created on your phone. There's no push server.</li>
+          <li><strong>Camera and photos.</strong> Only used when you add a photo to a sighting.</li>
+        </ul>
+
+        <h2>What leaves your phone, and where it goes</h2>
+
+        <h3>1. National Weather Service (api.weather.gov)</h3>
+        <p>
+          To find alerts where you are and at your saved places, the app sends those coordinates,
+          rounded to about 10 meters, to the National Weather Service's public API. When Warning
+          Notifications are on, your phone repeats this check in the background, at most every
+          15 minutes. The app also downloads warning lists and warning-area outlines, which don't
+          include your location. See the
+          <a href="https://www.weather.gov/privacy">National Weather Service privacy policy</a>.
+        </p>
+
+        <h3>2. NOAA Storm Prediction Center (spc.noaa.gov)</h3>
+        <p>
+          The app downloads the convective outlook maps. Your location isn't sent: the app works out
+          your area's risk on your phone.
+        </p>
+
+        <h3>3. Iowa Environmental Mesonet (Iowa State University)</h3>
+        <p>
+          The Storm Map loads radar images from the
+          <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a>. Each request
+          is for the part of the map you're looking at, so their server can see that area and your
+          IP address.
+        </p>
+
+        <h3>4. Maps: Apple on iPhone, Google on Android</h3>
+        <p>
+          Maps in the app are drawn by Apple Maps on iPhone and by Google Maps on Android. Loading
+          a map sends the map area to Apple or Google. On Android, Google's Maps SDK also collects
+          device information (such as the OS version and model), your IP address, crash reports,
+          a pseudonymous Maps SDK identifier and how you pan and zoom the map, which Google says it
+          uses to run and improve its services. See
+          <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>,
+          <a href="https://policies.google.com/privacy">Google's privacy policy</a> and Google's
+          <a href="https://developers.google.com/maps/documentation/android-sdk/play-data-disclosure">Maps SDK data disclosure</a>.
+        </p>
+
+        <h3>5. Place names: your phone's geocoding service</h3>
+        <p>
+          When you add a saved place by name, or when My Area shows the name of where you are, the
+          app uses your phone's built-in geocoding service to turn a name into coordinates or
+          coordinates into a name. Apple provides this on iPhone and Google on Android.
+        </p>
+
+        <h3>6. Videos: YouTube</h3>
+        <p>
+          Some field guide entries include a YouTube video, embedded with YouTube's privacy-enhanced
+          mode (youtube-nocookie.com). The player loads when you open the entry, which sends your IP
+          address and device information to YouTube. Watching is covered by
+          <a href="https://policies.google.com/privacy">Google's privacy policy</a>.
+        </p>
+
+        <h3>7. Weather service websites</h3>
+        <p>
+          Live Storm Warnings shows the warnings page of the weather service you choose (the US
+          National Weather Service, the UK Met Office, Environment and Climate Change Canada or the
+          Japan Meteorological Agency) inside the app, and some links open Storm Prediction Center
+          pages. Those websites' own privacy policies apply while you use them.
+        </p>
+
+        <h2>Sharing and selling</h2>
+        <p>
+          We don't sell or share your data, and we don't have any to sell or share. Nothing is sent
+          to advertisers or data brokers. Every request the app makes uses an encrypted (HTTPS)
+          connection.
+        </p>
+
+        <h2>Children</h2>
+        <p>
+          Storm Chasers isn't directed at children under 13, and we don't knowingly collect
+          personal information from anyone, children included.
+        </p>
+
+        <h2>Changes to this policy</h2>
+        <p>
+          If the app starts handling data differently, we'll update this page and the date at the
+          top before that version of the app is released.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions about this policy or your privacy in Storm Chasers? Email
+          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+        </p>
+      </div>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const features = [
+  {
+    icon: '📍',
+    title: 'My Area',
+    text: "Active alerts where you are and today's severe-weather risk from the NOAA Storm Prediction Center, right on the home screen.",
+  },
+  {
+    icon: '🗺️',
+    title: 'Storm Map',
+    text: "Live NEXRAD radar, the convective outlook for today, tomorrow and day 3, and active storm warnings you can tap for details.",
+  },
+  {
+    icon: '⚠️',
+    title: 'Live NWS Warnings',
+    text: 'Current tornado warnings and recent storm warnings, each with a map of the warned area and the full National Weather Service text.',
+  },
+  {
+    icon: '🔔',
+    title: 'Warning Notifications',
+    text: 'Storm Chasers checks for new warnings at your location and up to five saved places, and sends one notification per warning.',
+  },
+  {
+    icon: '🌍',
+    title: 'Warnings Abroad',
+    text: 'Storm warnings from the national weather services of the US, the UK, Canada and Japan.',
+  },
+  {
+    icon: '☁️',
+    title: 'Cloud Field Guide',
+    text: '27 cloud types and 17 thunderstorm behaviors with photos, notes and videos, plus a supercell diagram you can tap to explore.',
+  },
+  {
+    icon: '🎯',
+    title: 'Cloud Quiz',
+    text: 'Ten photo rounds to test your eye, with your best score saved and links to the entries you missed.',
+  },
+  {
+    icon: '📓',
+    title: 'Spotter Log',
+    text: 'Record what you see with a photo, the cloud type, notes and your location, and see your sightings on a map.',
+  },
+  {
+    icon: '⚡',
+    title: 'Lightning Distance',
+    text: 'Tap at the flash and again at the thunder to see how far away the strike was and whether the storm is getting closer.',
+  },
+];
+
+const screenshots = [
+  { file: 'screen-storm-map.jpg', alt: 'Storm Map with NEXRAD radar, the SPC outlook and layer controls' },
+  { file: 'screen-alert-detail.jpg', alt: 'A storm warning with its warned area drawn on a map' },
+  { file: 'screen-guide-detail.jpg', alt: 'Wall cloud entry in the field guide, with a photo and notes' },
+  { file: 'screen-quiz.jpg', alt: 'Cloud quiz with a correct answer highlighted' },
+  { file: 'screen-lightning.jpg', alt: 'Lightning distance timer showing a strike half a mile away' },
+];
+---
+
+<Base title="Storm Chasers: Storm-Spotting Field Guide and Live Warnings">
+
+  <section id="hero" class="hero" style={`--hero-image: url('${base}images/hero-tornado.jpg')`}>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <img src={`${base}images/app-icon.png`} alt="Storm Chasers app icon" width="120" height="120" class="hero-icon">
+        <h1>Learn to read the sky, then see what it's doing right&nbsp;now.</h1>
+        <p class="hero-sub">A storm-spotting field guide with live radar, Storm Prediction Center outlooks and National Weather Service warnings.</p>
+        <StoreBadges />
+      </div>
+      <div class="hero-screenshot">
+        <img src={`${base}images/screen-home.jpg`} alt="Home screen with the My Area card showing alerts and today's storm risk" width="598" height="1300" class="screenshot">
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="container">
+      <h2>Everything a storm spotter needs</h2>
+      <div class="feature-grid">
+        {features.map((feature) => (
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">{feature.icon}</div>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="screenshot-row">
+        {screenshots.map((shot) => (
+          <img src={`${base}images/${shot.file}`} alt={shot.alt} width="598" height="1300" loading="lazy" class="screenshot">
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="why">
+    <div class="container">
+      <h2>Built for people who watch the sky</h2>
+      <div class="why-grid">
+        <div class="why-block">
+          <h3>Straight from the source</h3>
+          <p>Warnings come from the National Weather Service, outlooks from NOAA's Storm Prediction Center, and radar from the Iowa Environmental Mesonet.</p>
+        </div>
+        <div class="why-block">
+          <h3>Learn before you need it</h3>
+          <p>The field guide, the supercell diagram and the quiz teach you to tell a wall cloud from a shelf cloud before one is overhead.</p>
+        </div>
+        <div class="why-block">
+          <h3>Private by design</h3>
+          <p>No account, no ads and no analytics. Your spotter log and saved places stay on your phone. <a href={`${base}privacy/`}>Read the privacy policy</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="safety" aria-labelledby="safety-title">
+    <div class="container">
+      <div class="safety-card">
+        <h2 id="safety-title">Not an official warning service</h2>
+        <p>
+          Your phone decides when Storm Chasers can check for warnings in the background, so
+          notifications can arrive late. Keep Emergency Alerts turned on, and follow your local
+          weather service and emergency officials.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</Base>

@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import StoreBadges from '../components/StoreBadges.astro';
+import { APP_NAME, APP_STORE_ID, DEVELOPER } from '../site';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'A storm-spotting field guide with live radar, Storm Prediction Center outlooks and National Weather Service warnings, for iPhone and Android.',
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const ogImage = new URL(`${base}images/og-image.jpg`, Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const year = new Date().getFullYear();
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={APP_NAME}>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+
+  <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`}>
+
+  <link rel="icon" type="image/png" href={`${base}images/app-icon.png`}>
+  <link rel="apple-touch-icon" href={`${base}images/apple-touch-icon.png`}>
+
+  <meta name="theme-color" content="#0B1622">
+  <meta name="color-scheme" content="dark">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Main">
+      <a href={base} class="nav-logo">
+        <img src={`${base}images/app-icon.png`} alt="" width="36" height="36" class="nav-icon">
+        <span>{APP_NAME}</span>
+      </a>
+      <div class="nav-links">
+        <a href={`${base}#features`}>Features</a>
+        <a href={`${base}privacy/`}>Privacy</a>
+        <a href={`${base}support/`}>Support</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <StoreBadges />
+      <div class="footer-links">
+        <a href={`${base}privacy/`}>Privacy Policy</a>
+        <a href={`${base}support/`}>Support</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+      </div>
+      <p class="footer-copy">&copy; {year} {DEVELOPER}</p>
+      <p class="footer-legal">
+        Weather data from the National Weather Service, the NOAA Storm Prediction Center and the Iowa
+        Environmental Mesonet. Storm Chasers is not affiliated with or endorsed by any of them.
+      </p>
+      <p class="footer-legal">Apple and the Apple logo are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
